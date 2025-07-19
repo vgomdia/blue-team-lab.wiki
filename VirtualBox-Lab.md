@@ -79,7 +79,7 @@ Dentro del sistema virtual (Ubuntu):
 ip a
 ```
 
-Deberías ver una IP del tipo `10.73.x.x` asignada automáticamente por VirtualBox.
+Deberías ver una IP del tipo `10.73.x.x` (variará según tu configuración) asignada automáticamente por VirtualBox.
 
 Haz ping desde Kali:
 
@@ -101,9 +101,9 @@ sudo apt update && sudo apt install tcpdump net-tools nmap ufw -y
 
 ## ✅ Resultado esperado
 
-Un entorno seguro y funcional para practicar técnicas Blue Team entre dos máquinas virtuales conectadas únicamente por red interna (`LABNET`).
+Un entorno seguro y funcional para practicar técnicas Blue Team entre dos máquinas virtuales conectadas únicamente por red interna (`LABNET`) o adaptador puente.
 
 ---
 
-> Autor: @r3x0r  
-> Entorno probado en Kali Linux + VirtualBox (2025)  
+> Autor: @vgomdia  
+> Entorno probado en Kali Linux + VirtualBox (Julio 2025)  
