@@ -1,80 +1,35 @@
-# 🛡️ Blue Team – Detección de escaneo Nmap (Laboratorio VirtualBox)
+<h1>🛡️ Nmap – Blue Team Cheat Sheet</h1>
+<p><em>Reconocimiento, detección y análisis de red como defensor</em></p>
+<hr>
+<h2>🎯 1. Escaneos básicos</h2>
 
-## 🔧 Escenario
-- 🖥️ **Host base**: Kali Linux (VirtualBox)
-- 🧪 **VM víctima**: Ubuntu Server
-- 🌐 **Red**: Interna (VirtualBox) – `LABNET`
-- 📦 **Modo de red**: Promiscuo desactivado
-
-## 🎯 Objetivo
-Detectar y analizar un escaneo Nmap SYN (`-sS -A -T4 -Pn`) desde la perspectiva del **equipo defensor (Blue Team)**.
-
----
-
-## 🧱 Infraestructura
-
-| Rol         | SO             | IP             | Interfaz  |
-|-------------|----------------|----------------|-----------|
-| Kali Linux  | Kali Rolling   | 10.73.2.X      | `enp0s3`  |
-| Ubuntu VM   | Ubuntu Server  | 10.73.2.141    | `enp0s3`  |
-
----
-
-## 🔍 Escaneo ofensivo (Kali – Red Team)
-
-```bash
-sudo nmap -sS -T4 -A -Pn 10.73.2.141
+Comando | Descripción
+-- | --
+nmap <ip> | Escaneo por defecto (TCP SYN + ping)
+nmap -Pn <ip> | Desactiva ping (útil si filtra ICMP)
+nmap -sS <ip> | Escaneo SYN (rápido y sigiloso)
+nmap -p- <ip> | Escanea todos los puertos (1–65535)
+nmap -p 22,80,443 <ip> | Escaneo selectivo de puertos
 
 
+<hr>
+<h2>🔍 5. Casos de uso defensivos (Blue Team)</h2>
+<h3>✅ Analizar exposición de un host</h3>
+<pre><code class="language-bash">nmap -sV -p- -Pn &lt;ip&gt;
 
-Resultado:
+</code></pre>
+<h3>✅ Auditar red interna</h3>
+<pre><code class="language-bash">nmap -sS -T4 -F 192.168.1.0/24
 
-    Puerto SSH (22/tcp) abierto
+</code></pre>
+<p>✅ Buscar vulnerabilidades</p>
+<pre><code class="language-bash">nmap -sV --script vuln &lt;ip&gt;
+</code></pre>
+<p>✅ Comparar escaneos (antes/después)</p>
+<pre><code class="language-bash">nmap -oA antes &lt;ip&gt;
+# realizar cambio...
+nmap -oA despues &lt;ip&gt;
+diff antes.nmap despues.nmap
 
-    Detección de versión: OpenSSH 8.2p1 Ubuntu
-
-    Sistema operativo estimado: Linux 4.X/5.X
-
-    MAC address visible (VirtualBox NIC)
-
-    Saltos: 1 (host directo)
-
-🛡️ Detección defensiva (Ubuntu – Blue Team)
-
-1. Instalar tcpdump:
-
-sudo apt update && sudo apt install tcpdump -y
-
-2. Capturar tráfico:
-
-sudo tcpdump -i enp0s3
-
-3. Opcional – Solo SYN:
-
-sudo tcpdump -i enp0s3 'tcp[tcpflags] & tcp-syn != 0'
-
-4. Resultado esperado:
-
-IP 10.73.2.X.#### > 10.73.2.141.22: Flags [S], ...
-IP 10.73.2.X.#### > 10.73.2.141.443: Flags [S], ...
-...
-
-Cada línea representa un intento de conexión TCP (SYN) a distintos puertos → actividad típica de escaneo.
-
-🔐 Conclusión
-
-Este ejercicio muestra cómo un escaneo activo con Nmap deja rastros claros en el sistema objetivo. 
-
-Como defensor puedes:
-
-    Identificar patrones de escaneo
-
-    Registrar IPs atacantes
-
-    Activar medidas como:
-
-        Reglas iptables/ufw
-
-        Bloqueo dinámico con fail2ban
-
-        IDS como Suricata o Snort
+</code></pre>
+<!-- notionvc: 057beab1-cf91-4727-9a4a-69948084fdd3 -->
