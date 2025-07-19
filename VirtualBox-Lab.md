@@ -51,7 +51,7 @@ sudo apt install linux-headers-$(uname -r | cut -d'-' -f1)-generic
 5. Modo promiscuo: Denegar
 
 > 🔒 Esta red estará aislada, perfecta para prácticas sin interferencias.
-** Como alternativa la puedes añadir como <<adaptador puente>> con tu tarjeta de red o wlan y tu router le dará una IP.
+** Como alternativa la puedes añadir como **adaptador puente** con tu tarjeta de red o wlan y tu router le dará una IP.
 
 ---
 
