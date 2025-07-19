@@ -25,6 +25,7 @@ Detectar y analizar un escaneo Nmap SYN (`-sS -A -T4 -Pn`) desde la perspectiva 
 ```bash
 sudo nmap -sS -T4 -A -Pn 10.73.2.141
 
+<img width="793" height="442" alt="image" src="https://github.com/user-attachments/assets/fc15b8b0-dc62-4b92-be0d-ca040f9bd574" />
 
 Resultado:
 
